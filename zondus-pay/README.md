@@ -1,6 +1,6 @@
 # Zondus Pay (practice fintech wallet)
 
-![ci](https://github.com/YOUR-GITHUB-USERNAME/zondus-pay/actions/workflows/ci.yml/badge.svg)
+![ci](https://github.com/Uzowilliams/zondus-pay/actions/workflows/ci.yml/badge.svg)
 
 ![Architecture](docs/architecture.png)
 
