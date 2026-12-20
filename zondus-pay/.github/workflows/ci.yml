@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: zpay
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: zondus
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U zpay"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://zpay:ci-only-password@localhost:5432/zondus
+      JWT_SECRET: ci-jwt-secret-not-a-real-secret
+      WEBHOOK_SECRET: ci-webhook-secret-not-real
+      ADMIN_KEY: ci-admin-key-not-a-real-key
+      DEMO_MODE: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Start two app copies
+        run: |
+          PORT=8081 HOSTNAME=copy-a node server.js > a.log 2>&1 &
+          PORT=8082 HOSTNAME=copy-b node server.js > b.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf localhost:8081/ready && curl -sf localhost:8082/ready && break; sleep 1; done
+      - name: Smoke test
+        run: node scripts/smoke.js http://localhost:8081 http://localhost:8082
+      - name: Show app logs if it failed
+        if: failure()
+        run: cat a.log b.log

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zondus Pay (practice)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Zondus Pay</h1>
+    <span class="badge">practice app: fake money only</span>
+  </header>
+
+  <main>
+    <section id="auth" class="card">
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Log in</button>
+        <button id="tab-register" class="tab" type="button">Create account</button>
+      </div>
+      <form id="form-auth" autocomplete="on">
+        <label id="row-name" class="hidden">Full name
+          <input id="in-name" type="text" maxlength="80" autocomplete="name">
+        </label>
+        <label>Email
+          <input id="in-email" type="email" required autocomplete="email">
+        </label>
+        <label>Password (8 characters or more)
+          <input id="in-pass" type="password" required minlength="8" autocomplete="current-password">
+        </label>
+        <button id="btn-auth" type="submit" class="primary">Log in</button>
+        <p id="msg-auth" class="msg" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="card balance">
+        <div class="row">
+          <div>
+            <div class="small">Hello, <span id="who"></span></div>
+            <div class="small" id="who-email"></div>
+          </div>
+          <div class="live"><span id="dot" class="dot"></span><span id="live-text">connecting</span></div>
+        </div>
+        <div class="small">Wallet balance</div>
+        <div id="balance" class="amount">&#8358;0.00</div>
+        <button id="btn-logout" class="link" type="button">Log out</button>
+      </div>
+
+      <div class="card" id="card-add">
+        <h2>Add money</h2>
+        <p class="small">Demo: this pretends to pay at a payment provider. Our server then receives a signed webhook, exactly like a real provider would send.</p>
+        <form id="form-add" class="inline">
+          <input id="in-add" type="text" inputmode="decimal" placeholder="Amount in naira, e.g. 5000" required>
+          <button class="primary" type="submit">Pay</button>
+        </form>
+        <p id="msg-add" class="msg" role="alert"></p>
+      </div>
+
+      <div class="card">
+        <h2>Send money</h2>
+        <form id="form-send">
+          <label>To (their email)
+            <input id="in-to" type="email" required>
+          </label>
+          <label>Amount in naira
+            <input id="in-amt" type="text" inputmode="decimal" required placeholder="e.g. 1500">
+          </label>
+          <label>Note (optional)
+            <input id="in-note" type="text" maxlength="100">
+          </label>
+          <button class="primary" type="submit">Send</button>
+          <p id="msg-send" class="msg" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Activity</h2>
+        <ul id="activity" class="list"></ul>
+        <p id="empty" class="small">Nothing yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <footer class="small">Page served by <span id="pod">...</span> &middot; live stream via <span id="via">...</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

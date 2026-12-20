@@ -1,0 +1,17 @@
+{
+  "name": "zondus-pay",
+  "version": "1.0.0",
+  "description": "Practice fintech wallet app: ledger, transfers, signed webhooks and live updates. Fake money only.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}
