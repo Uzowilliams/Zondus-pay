@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: zpay
+  namespace: zpay
+spec:
+  selector:
+    app: zpay
+  ports:
+    - port: 80
+      targetPort: 8080

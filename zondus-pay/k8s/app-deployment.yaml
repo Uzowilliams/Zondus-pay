@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zpay
+  namespace: zpay
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: zpay
+  template:
+    metadata:
+      labels:
+        app: zpay
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: zpay
+          image: uzoonaa/zondus-pay:1.0.0
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: zpay-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: zpay-secrets
+                  key: DATABASE_URL
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: zpay-secrets
+                  key: JWT_SECRET
+            - name: WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: zpay-secrets
+                  key: WEBHOOK_SECRET
+            - name: ADMIN_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: zpay-secrets
+                  key: ADMIN_KEY
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              memory: 192Mi
